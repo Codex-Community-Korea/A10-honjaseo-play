@@ -1,0 +1,25 @@
+Factory Warning Buzzer — qubodup, Freesound 832414
+Source recording of an overhead travelling crane by AstraPLanetshine.
+https://freesound.org/people/qubodup/sounds/832414/
+https://cdn.freesound.org/previews/832/832414_71257-hq.mp3
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+factoryBuzzer.mp3 is the unmodified Freesound HQ preview.
+The B player repeats the recorded horn four times at 1x speed. Starts 1 s apart, with 0.5 s of full gain and a fading tail.
+
+Additional CC0 1.0 recordings and samples (https://creativecommons.org/publicdomain/zero/1.0/).
+Downloaded from Freesound's HQ preview links. No files from the music study are included.
+shuttle.wav — shuttlelaunch.wav by klangfabrik, original NASA Space Shuttle recordings.
+https://freesound.org/people/klangfabrik/sounds/220127/   3.000–7.820 s
+jet.wav — Fighter Jets Passing Overhead by Nice_Audio.
+https://freesound.org/people/Nice_Audio/sounds/420560/   7.540–10.710 s
+touchdown.wav — door metal big heavy close kinda slam thud echo offmic.wav by kyles.
+https://freesound.org/people/kyles/sounds/406197/   0.316–1.636 s
+The above three excerpts were downmixed to mono at 32000 Hz / PCM16. The player alters speed, gain and cue length.
+carrier.mp3 — 1KHz.wav by kwahmah_02. Sampled at different pitches and lengths.
+https://freesound.org/people/kwahmah_02/sounds/245952/
+static.mp3 — Radio Static by JovianSounds. Short extracts used in helmet and radio.
+https://freesound.org/people/JovianSounds/sounds/524204/
+breath.mp3 — Male_Fast_Breathing_01 by Artmasterrich. Looped during the solo sprint and airlock cycle, then slowed and faded in the pilot seat.
+https://freesound.org/people/Artmasterrich/sounds/345435/

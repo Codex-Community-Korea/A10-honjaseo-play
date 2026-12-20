@@ -1,0 +1,58 @@
+:root{color-scheme:dark;font:14px "Malgun Gothic",sans-serif;color:#e7e6db;background:#090d11;--amber:#efb774;--teal:#9fd1d0}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+button{color:inherit;border:0;background:none;font:inherit;font-size:13px;padding:9px 12px;white-space:nowrap;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button:hover{background:#b8e0ff19;color:white}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}
+#view:active{cursor:grabbing}
+#loading{position:fixed;top:45%;text-align:center;width:100%;pointer-events:none;letter-spacing:.08em}
+.hud{position:fixed;width:100%;padding-inline:clamp(18px,3.4vw,68px);user-select:none;pointer-events:none}
+.hud button,.hud input{pointer-events:auto}
+header,header h1,.controls,.transport,.modes,.tools,nav{display:flex;align-items:center}
+header,.controls{justify-content:space-between}
+header{top:0;padding-block:clamp(15px,3.5vh,45px) 42px;background:linear-gradient(#030608bb,transparent)}
+h1{font:bold 14px "Segoe UI",sans-serif;letter-spacing:.34em;gap:14px;margin:0;white-space:nowrap}
+.modes{background:#080e13c7;border:1px solid #90a7af4a;border-radius:5px;padding:2px;gap:2px}
+.modes button{padding:7px 13px;color:#a4adb5;border-radius:3px}
+.modes b{font:14px Consolas,monospace;margin-right:4px}
+.modes [aria-pressed=true]{background:#d9dcd8;color:#101315;font-weight:bold}
+footer{bottom:0;padding-block:60px clamp(12px,2.8vh,36px);background:linear-gradient(transparent,#03070bea 72%)}
+.transport{gap:14px;margin-bottom:6px}
+#play{display:flex;align-items:center;padding-left:0}
+#time{min-width:36px;flex:1;appearance:none;height:22px;margin:0;cursor:pointer;background:linear-gradient(to right,var(--amber) var(--p),#ffffff42 var(--p)) center/100% 2px no-repeat}
+#time::-webkit-slider-thumb{appearance:none;height:12px;width:4px;background:#ffe2bc}
+#clock{font:13px Consolas,monospace;letter-spacing:.035em}
+#sound{padding-right:0}
+nav{gap:clamp(6px,1.4vw,32px)}
+nav button{padding-inline:0;color:#9aa7ae;border-bottom:2px solid transparent;font-size:14px}
+nav [aria-pressed=true]{color:#fff4db;border-color:var(--amber)}
+.tip{font-size:12px;color:#a1aeb5;letter-spacing:.06em}
+.tools button{border-left:1px solid #d6ebff32;padding-block:3px}
+.tools :first-child{border:0}
+.tools :last-child{padding-right:0}
+#bounce:before{content:"";display:inline-block;width:6px;height:6px;border:1px solid #a3bbc2;border-radius:100%;margin:0 6px 1px 0}
+#bounce[aria-pressed=true]:before{background:var(--teal)}
+#subtitle{position:fixed;bottom:21%;display:block;width:100%;text-align:center;pointer-events:none;text-shadow:0 2px 4px #000,0 0 10px black;font-size:clamp(17px,2vw,34px)}
+#show{display:none;position:fixed;bottom:8px;right:8px;opacity:0;letter-spacing:.2em;background:#0c1219cc}
+#compare{border-left:1px solid #566167;color:#fff}
+dialog{width:100%;max-width:100%;border:0;padding:2vw;color:inherit;background:#060809}
+dialog::backdrop{background:#060809f5}
+.compare-head,.takes{display:flex;align-items:center;justify-content:space-between;gap:1vw}
+.compare-head{margin-bottom:12px;flex-wrap:wrap}
+.compare-head strong{margin-right:auto}
+#save,#sheet{color:var(--teal);font-size:13px}
+.compare-head strong{font-weight:400;letter-spacing:.06em}
+kbd{color:#adb5b8}
+.takes button{padding:0;flex:1;min-width:0}
+.takes canvas{display:block;width:100%;max-height:70vh;object-fit:contain}
+.takes span{display:block;padding:14px;letter-spacing:.12em}
+.takes button:hover span{color:var(--amber)}
+@media(max-aspect-ratio:1/1){.takes{flex-direction:column}.takes canvas{max-height:35vh}.takes span{padding:8px}}
+@media(max-width:420px){header.hud{flex-wrap:wrap;gap:8px}}
+.clear .hud,.clear #subtitle{display:none}
+.clear #show{display:block}
+.clear #show:hover,.clear #show:focus-visible{opacity:1}
+@media(max-width:760px){.tip{display:none}.modes button{padding:6px 8px}h1{font-size:11px;gap:7px;letter-spacing:.16em}.tools button{padding-inline:7px}button,nav button{font-size:12px}}
+@media(max-width:520px){.controls{align-items:flex-start;flex-direction:column;gap:13px}nav,.tools{justify-content:space-between;width:100%}h1 svg{display:none}.transport{gap:7px}#clock{font-size:11px}#subtitle{bottom:26%}}

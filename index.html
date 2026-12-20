@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d11">
+  <title>SECOND MAN · 착륙선</title>
+  <link rel="stylesheet" href="./src/ui/review.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="착륙선 내부. 드래그하거나 방향키로 둘러보세요."></canvas>
+  <p id="loading" role="status">선실을 준비하고 있습니다</p>
+  <header class="hud">
+    <h1><svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-hidden="true">
+      <circle cx="13" cy="13" r="11" stroke="currentColor"/>
+      <path d="M22 2a11 11 0 1 1 0 22 13 13 0 0 0 0-22Z" fill="currentColor"/>
+      <path d="M1 18 32 8" stroke="currentColor"/></svg>SECOND MAN</h1>
+    <div class="modes" role="group" aria-label="실물감 비교">
+      <button data-light="control" aria-pressed="false" title="기존 재질과 지형 (4)">보강 전</button>
+      <button data-light="survey" aria-pressed="true" title="새 재질과 지형 (5)">보강 후</button>
+      <button id="compare" title="같은 시점에서 나란히 보기 (C)" aria-haspopup="dialog">비교</button>
+    </div>
+  </header>
+  <output id="subtitle" aria-live="polite"></output>
+  <footer class="hud">
+    <div class="transport">
+      <button id="play" title="재생 또는 멈춤 (Space)" aria-label="재생">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1 13 8 1 15Z"/></svg>
+      </button>
+      <output id="clock"></output>
+      <input type="range" id="time" min="0" max="18.44" step="0.01" aria-label="착륙 시각">
+      <button id="sound" title="소리 전환 (M)" aria-pressed="false">무음</button>
+    </div>
+    <div class="controls">
+      <nav aria-label="장면">
+        <button data-mode="landing" aria-pressed="true">착륙</button>
+        <button data-mode="together" aria-pressed="false">공동 귀환</button>
+        <button data-mode="solo" aria-pressed="false">단독 귀환</button>
+      </nav>
+      <span class="tip">드래그로 둘러보기</span>
+      <div class="tools">
+        <button id="seat" title="동료석과 정면 전환 (V)">동료석</button>
+        <button id="bounce" title="간접광 전환 (G)" aria-pressed="true">간접광</button>
+        <button id="clean" title="화면만 보기 (H)">숨기기</button>
+      </div>
+    </div>
+  </footer>
+  <button id="show" title="조작 표시 (H)" aria-label="조작 표시">···</button>
+  <dialog id="comparison" aria-label="같은 조명에서 재질과 지형 비교">
+    <div class="compare-head">
+      <strong id="caption"></strong>
+      <button id="sheet">3장면 비교표 만들기</button>
+      <a id="save" download="SECOND-MAN-materials.jpg" hidden>비교표 저장</a>
+      <button id="close" autofocus>닫기 <kbd>Esc</kbd></button>
+    </div>
+    <div class="takes">
+      <button data-take="control"><canvas></canvas><span>보강 전</span></button>
+      <button data-take="survey"><canvas></canvas><span>보강 후</span></button>
+    </div>
+  </dialog>
+  <script type="module" src="./src/core/review.js"></script>
+</body>
+</html>

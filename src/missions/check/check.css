@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#9ee9e2;--dim:#a3b6b9;--line:#2b3c42;--warm:#f4be75;--mono:Consolas,monospace}
+body{margin:0;background:#0a1013;color:#ebf3f3;font:15px/1.45 "Segoe UI","Malgun Gothic",sans-serif}
+.wrap{width:min(1176px,95vw);margin:auto;padding:clamp(14px,3vh,48px) 0}
+header,.toolbar,.controls,#keys,.result{display:flex;align-items:center}
+header{gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+header svg{color:var(--mint)}
+header strong{font-size:16px;letter-spacing:.19em}
+h1{margin:0;padding-left:18px;border-left:1px solid var(--line);font-size:16px;font-weight:500;color:var(--dim)}
+#progress{margin-left:auto;font-size:14px;color:var(--dim)}
+#score{margin-left:8px;color:var(--mint);font:600 16px var(--mono)}
+main{display:grid;grid-template-columns:204px 1fr;gap:clamp(18px,3vw,44px);margin-top:22px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #3a4b50;background:#152025;border-radius:6px;padding:8px 13px;white-space:nowrap}
+button:hover{background:#203236}
+button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+#list{display:grid;align-content:start;gap:18px}
+#list h3{margin:0 0 6px;font-size:14px;font-weight:600;color:#c1cfd2}
+#list h3 span{font:13px var(--mono);letter-spacing:.04em;color:#83a2a6;margin-right:10px}
+#list h3 small{margin-left:10px;font-weight:500;color:var(--warm)}
+#list button{display:flex;align-items:center;gap:13px;width:100%;border:0;background:transparent;text-align:left;padding:9px 12px;color:#afc1c5}
+#list button:hover{background:#18252a}
+#list button[aria-current=true]{background:#193132;color:var(--mint);box-shadow:inset 3px 0 var(--mint);font-weight:600}
+#list button b{font:600 15px var(--mono)}
+#list .cleared::after{content:"✓";margin-left:auto;color:var(--mint)}
+#test{min-width:0}
+.toolbar{gap:10px;margin-bottom:14px}
+.toolbar h2{margin:0 auto 0 0;font-size:clamp(19px,2vw,25px);letter-spacing:-.035em}
+.toolbar h2 b{color:var(--mint);font:600 .93em var(--mono);margin-right:12px}
+.toolbar button{font-size:14px}
+.toolbar kbd{color:#a8bebf;font:14px var(--mono);margin-left:5px}
+#demo[aria-pressed=true]{border-color:var(--warm);color:var(--warm)}
+#board{height:clamp(372px,58vh,498px);background:#10191d;border:1px solid #354b50;border-radius:9px;overflow:hidden}
+.controls{justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+#keys{gap:7px;user-select:none}
+#keys button{width:51px;height:43px;padding:0;touch-action:none;font:600 18px var(--mono);box-shadow:0 3px 0 #040607}
+#keys button:last-child{margin-left:6px;width:82px;border-color:#638481}
+#keys button.down{background:var(--mint);color:#091211;transform:translateY(2px)}
+#keys button:disabled{cursor:default}
+.result{gap:22px;color:var(--dim);font-size:15px}
+.result div{font-variant-numeric:tabular-nums;display:flex;gap:10px}
+#count,#time{min-width:52px;text-align:right}
+#time{min-width:66px}
+#status{color:var(--mint);font-weight:600}
+#status.example{color:var(--warm)}
+@media(max-width:935px){
+  main{grid-template-columns:1fr;margin-top:14px}
+  #list{grid-template-columns:repeat(3,1fr);gap:10px}
+  #list button{font-size:14px;padding:5px 10px;gap:7px}
+  #list h3{margin:0 0 4px;font-size:13px}
+  #list h3 span{font-size:12px}
+  #board{height:clamp(370px,51vh,470px)}
+}
+@media(max-width:650px){
+  .wrap{padding:10px 0}
+  header{gap:6px;padding-bottom:7px}
+  header strong{font-size:12px;letter-spacing:.1em}
+  header svg{width:24px}
+  h1{display:none}
+  #list{gap:4px}
+  #list button{gap:4px;font-size:13px;padding:6px 4px}
+  #list h3 span{display:block}
+  .toolbar{gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .toolbar button{font-size:13px;padding:7px}
+  .toolbar h2{font-size:16px}
+  .toolbar h2 b{margin-right:5px}
+  .toolbar kbd,#list h3 small{display:none}
+  #board{height:400px}
+  .controls{justify-content:center;margin-top:12px}
+  #keys{gap:6px}
+  #keys button{width:clamp(36px,12vw,51px)}
+  #keys button:last-child{width:64px}
+  .result{width:100%;justify-content:space-between;font-size:14px}
+  #board .act1 .keys,#board .act1 .steps{font-size:12px;gap:3px}
+  #board .act1 .status{font-size:14px}
+  #board .act2 .a2-foot{flex-wrap:wrap}
+}

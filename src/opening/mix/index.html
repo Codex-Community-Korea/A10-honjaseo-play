@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SECOND MAN · 오프닝 편집실</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="15" stroke="currentColor" fill="none"/>
+      <path fill="currentColor" d="M18 3a15 15 0 1 0 0 30C5 28 5 8 18 3Z"/>
+      <path stroke="currentColor" stroke-width="1.9" d="M12 16v4m4-9v14m4-18v22m4-16v10m4-8v6"/>
+    </svg>
+    <strong>SECOND MAN</strong><span class="sub">오프닝 편집실</span>
+    <span class="spacer"></span>
+    <button id="open" data-icon="open" title="D 프로젝트 JSON 또는 저장한 믹스">열기</button>
+    <button id="save" data-icon="save" title="원본 파일과 편집 내용 저장">저장</button>
+    <button id="output" class="accent" data-icon="out">내보내기</button>
+  </header>
+  <main>
+    <section id="library">
+      <h2>소스 <span class="spacer"></span><span class="muted">영상 · 음악</span></h2>
+      <div id="sources"></div>
+      <h2>영어 독백 <span class="spacer"></span><span id="total"></span></h2>
+      <div id="lines"></div>
+      <button id="bundle" data-icon="add">음성 묶음 · WAV 추가</button>
+    </section>
+    <section id="monitor">
+      <div class="strip">
+        <span id="previewLabel">미리보기</span>
+        <button id="titleMode" data-icon="type" aria-pressed="false">타이틀 편집</button>
+        <span class="spacer"></span>
+        <select id="lighting" aria-label="기체 조명" title="같은 시각에서 기체의 빛과 재질을 바꿉니다">
+          <option value="0">A · 기본</option>
+          <option value="1">B · 패널 반사</option>
+          <option value="2">C · 노즐 반사</option>
+          <option value="3">D · 방열판 정면광</option>
+          <option value="4">E · 방열판 측면광</option>
+          <option value="5">F · 금속 반사</option>
+          <option value="6">G · 렌즈 플레어</option>
+          <option value="7">H · 단열포와 타일</option>
+          <option value="8">H + 레이트레이싱</option>
+        </select>
+        <span class="data">1280 × 720　24 fps</span>
+        <button class="flat" id="full" data-icon="full" title="화면 확대"></button>
+      </div>
+      <div id="stage"><canvas id="screen" width="1280" height="720" aria-label="오프닝 영상"></canvas></div>
+      <div class="transport">
+        <output id="playtime" class="data">00:00.000</output>
+        <div>
+          <button class="flat" id="home" title="출력 시작으로 (Home)" data-icon="home"></button>
+          <button class="flat" id="back" title="이전 프레임 (←)" data-icon="back"></button>
+          <button id="play" title="재생 / 정지 (Space)" data-icon="play"></button>
+          <button class="flat" id="next" title="다음 프레임 (→)" data-icon="next"></button>
+          <button class="flat" id="loop" title="출력 구간 반복" aria-pressed="false" data-icon="loop"></button>
+        </div>
+        <output id="duration" class="data">00:47.050</output>
+      </div>
+    </section>
+    <section id="inspector">
+      <h2><span id="panelName">클립 편집</span><span class="spacer"></span><span id="kind"></span></h2>
+      <div id="details"></div>
+      <div id="titlePanel" hidden>
+        <div id="typeControls"></div>
+        <p>자간은 기본 간격에서 더하거나 뺄 값입니다. 0으로 맞추면 원래 간격으로 돌아갑니다.</p>
+        <div class="actions"><button id="resetTitle">초기화</button><button id="playTitle">타이틀 재생</button></div>
+      </div>
+    </section>
+  </main>
+  <section id="timeline">
+    <div id="bar">
+      <button id="undo" class="flat" data-icon="undo" title="실행 취소 (Ctrl Z)"></button>
+      <button id="redo" class="flat" data-icon="redo" title="다시 실행 (Ctrl Y)"></button>
+      <i></i>
+      <button id="split" data-icon="cut" title="현재 재생 위치에서 영상 분할 (S)">영상 분할</button>
+      <button id="remove" class="flat" data-icon="trash" title="선택한 클립 삭제 (Delete)"></button>
+      <i></i>
+      <div class="range">
+        <span>출력 구간</span>
+        <button id="markIn" title="현재 시점부터 (I)">[</button>
+        <input id="start" aria-label="출력 시작 초" type="number" min="0" step=".001">
+        <span>–</span>
+        <input id="stop" aria-label="출력 끝 초" type="number" min="0" step=".001">
+        <button id="markOut" title="현재 시점까지 (O)">]</button>
+        <button id="resetRange" class="flat">전체</button>
+      </div>
+      <span class="spacer"></span>
+      <button id="less" class="flat" data-icon="less" title="축소"></button><span id="zoom" class="data">1×</span>
+      <button id="more" class="flat" data-icon="add" title="확대"></button>
+    </div>
+    <div id="tracks">
+      <div id="labels">
+        <span class="data">SEC</span>
+        <button class="video" data-track="video" data-icon="video">영상</button>
+        <button class="music" data-track="music" data-icon="music">음악</button>
+        <button class="voice" data-track="voice" data-icon="mic">독백</button>
+      </div>
+      <div id="scroll">
+        <div id="lanes">
+          <div id="ruler" class="data"></div>
+          <div id="video"></div>
+          <div id="music"></div>
+          <div id="voice"></div>
+          <div class="shade" id="before"></div>
+          <div class="shade" id="after"></div>
+          <div id="head"></div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span id="hint">클립을 끌어 이동하고 양 끝을 끌어 자릅니다.</span>
+      <span class="spacer"></span>
+      <span id="peak" class="data"></span>
+      <label>전체 음량 <input id="master" type="range" min="0" max="150" value="100"><output id="gain" class="data">100%</output></label>
+    </footer>
+  </section>
+  <input type="file" id="files" hidden>
+  <iframe hidden id="opening" title="오프닝 렌더러" src="/editor.html"></iframe>
+  <dialog id="exports">
+    <form method="dialog">
+      <h2>내보내기<span class="spacer"></span><button class="flat" data-icon="close" title="닫기"></button></h2>
+      <p id="summary"></p>
+      <label for="format">영상과 믹스</label>
+      <div class="group">
+        <select id="format" aria-label="영상 형식"></select>
+        <button type="button" id="movie" class="accent" data-icon="out">영상 저장</button>
+      </div>
+      <label for="stem">스테레오 WAV · 48 kHz / 16 bit</label>
+      <div class="group">
+        <select id="stem" aria-label="WAV 트랙">
+          <option value="all">전체 믹스</option>
+          <option value="voice">영어 독백만</option>
+          <option value="music">음악만</option>
+          <option value="video">영상 원음만</option>
+        </select>
+        <button type="button" id="wav" data-icon="out">WAV 저장</button>
+      </div>
+      <p id="missing"></p>
+    </form>
+  </dialog>
+  <dialog id="busy" open><h2 id="operation">오프닝을 읽는 중…</h2><progress></progress><button id="cancel" hidden>취소</button></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

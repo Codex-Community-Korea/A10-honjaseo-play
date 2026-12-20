@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오프닝 음성 제작 · SECOND MAN</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio.css">
+<script type="module" src="/studio.mjs"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-8v6"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M14 13a5.5 5.5 0 1 0-3.2-3L3 18v3h4v-3h3v-2z"/><circle cx="16.7" cy="7.2" r="1"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <div class="identity">
+      <svg viewBox="0 0 42 42" class="logo" aria-hidden="true">
+        <circle cx="21" cy="21" r="15" stroke-width="1.2"/>
+        <path d="M12 9a15 15 0 0 0 18 24C15 37 6 20 12 9" fill="currentColor"/>
+        <ellipse cx="21" cy="21" rx="22" ry="5" transform="rotate(-36 21 21)" stroke-width="1.2"/>
+        <circle cx="37" cy="8" r="2.4" fill="currentColor"/>
+      </svg>
+      <strong>SECOND MAN</strong>
+      <span class="slash">/</span><h1>오프닝 음성 제작</h1>
+    </div>
+    <div class="tools">
+      <button id="keyButton" class="quiet"><i id="lamp"></i><span id="keyText">키 확인 중</span></button>
+      <button id="pack" disabled><svg><use href="#download"/></svg>음성 묶음 내보내기</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="stripTop">
+    <h2>독백 시간표</h2>
+    <span class="mono" id="length"></span>
+    <div class="grow"></div>
+    <button class="quiet" id="load"><svg><use href="#upload"/></svg>시간표 불러오기</button>
+    <input type="file" accept="application/json,.json" id="file" hidden>
+  </div>
+  <section class="strip" aria-label="독백과 음악 시작 시각">
+    <div id="ticks" class="mono"></div>
+    <div id="track"></div>
+    <div id="music"><span>♪　바흐 · Air</span></div>
+  </section>
+  <div class="workbench">
+    <section class="list">
+      <div class="sectionTitle">
+        <h2>영어 대본</h2><span id="count" class="mono"></span>
+        <div class="grow"></div>
+        <a id="fm" href="https://www.openai.fm/" target="_blank" rel="noopener noreferrer" hidden>OpenAI.fm ↗</a>
+        <button class="quiet" id="batch" disabled>남은 대사 생성</button>
+      </div>
+      <div id="lines"></div>
+    </section>
+    <section class="desk" aria-label="선택한 독백">
+      <div class="sectionTitle">
+        <span id="number" class="mono"></span><h2>음성 제작</h2>
+        <div class="grow"></div>
+        <div class="ai"><svg><use href="#sound"/></svg>OpenAI 합성 음성</div>
+      </div>
+      <div class="reading">
+        <p lang="en" id="quote"></p>
+        <p id="translation"></p>
+      </div>
+      <div class="knobs">
+        <div class="inputs">
+          <label>목소리<select id="voice"></select></label>
+          <label>속도<select id="speed"></select></label>
+          <button class="primary" id="record" disabled><svg><use href="#sound"/></svg><span id="verb">음성 생성</span></button>
+        </div>
+        <p class="direction">낮고 거친 중년 남성 · 지친 우주 노동자의 메마른 독백</p>
+      </div>
+      <div class="monitor">
+        <div class="bar">
+          <select id="takes" aria-label="테이크 선택" disabled><option>녹음 없음</option></select>
+          <span id="time" class="mono"></span>
+          <div class="grow"></div>
+          <button class="quiet" id="wav" disabled><svg><use href="#download"/></svg>WAV</button>
+        </div>
+        <div class="player">
+          <button id="play" aria-label="미리 듣기" disabled>▶</button>
+          <div class="screen">
+            <canvas id="wave"></canvas>
+            <input type="range" id="seek" aria-label="미리 듣기 재생 위치" min="0" max="1000" value="0" disabled>
+            <i id="cursor" hidden></i>
+            <span id="empty">생성한 음성의 파형이 여기에 표시됩니다</span>
+          </div>
+        </div>
+        <div class="measure"><span id="target"></span><span id="delta"></span></div>
+        <div id="comparison" hidden>
+          <p><strong id="match"></strong> <span id="said" lang="en"></span></p>
+          <p id="warning"></p>
+        </div>
+        <div id="next" hidden>
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI 키 발급 ↗</a>
+          <button id="setup"><svg><use href="#key"/></svg>Windows에 키 설정</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="status">
+    <span id="note" role="status">대본과 시간표를 읽고 있습니다.</span>
+    <button class="quiet" id="stop" hidden>생성 중지</button>
+  </div>
+  <footer>
+    <span>AI로 생성한 영어 음성입니다. 생성할 때마다 OpenAI API 요금이 발생할 수 있습니다.</span>
+    <span class="mono" id="format"></span>
+    <a href="/font-license" id="license" target="_blank" rel="noopener" hidden>글꼴</a>
+  </footer>
+</main>
+<dialog id="listen">
+  <form method="dialog"><button class="quiet" aria-label="닫기">✕</button></form>
+  <h2>Onyx · 오프닝 독백</h2>
+  <p>여섯 줄 이어 듣기 · 21.025초</p>
+  <audio id="short" controls preload="none" src="/Onyx-preview.wav"></audio>
+  <p>기본 시간표 · 47.05초 · 음악 제외</p>
+  <audio id="timed" controls preload="none" src="/Onyx-47s.wav"></audio>
+  <p>OpenAI.fm에서 생성한 AI 음성입니다.</p>
+</dialog>
+<dialog id="options">
+  <form method="dialog"><button class="quiet" aria-label="닫기">✕</button></form>
+  <h2>OpenAI API 연결</h2>
+  <p id="source"></p>
+  <p>1. <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI에서 프로젝트 키를 발급</a>하고 <a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener noreferrer">API 크레딧</a>을 확인하세요.</p>
+  <p>2. <strong>Windows에 키 설정</strong>을 누른 뒤, 별도 창에 키를 입력하세요. 키는 이 PC의 Windows 계정에 암호화해 보관합니다. 채팅에 붙여 넣지 마세요.</p>
+  <p>3. 모델 조회로 키를 확인하거나 첫 대사를 생성하세요. API 요금은 ChatGPT 구독과 별도입니다.</p>
+  <div class="tools">
+    <button id="check">모델 조회</button>
+    <button id="saveKey" class="primary">Windows에 키 설정</button>
+  </div>
+</dialog>
+<dialog id="confirmBatch">
+  <h2>남은 대사 생성</h2>
+  <p id="batchInfo"></p>
+  <form method="dialog" class="tools">
+    <button value="cancel">취소</button>
+    <button class="primary" value="start">생성 시작</button>
+  </form>
+</dialog>
+</body>
+</html>

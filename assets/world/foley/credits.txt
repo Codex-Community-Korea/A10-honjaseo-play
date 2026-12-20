@@ -1,0 +1,159 @@
+SECOND MAN / F · Field recordings
+All source recordings are distributed under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Public high-quality MP3 previews from Freesound.org.
+Audio edits: decode at 48 kHz, mono fold-down, trims, band limiting, short fades, gain matching and 16-bit PCM WAV export. Multiple clips on a line are layered. Bed files use an equal-power crossfade for seamless looping.
+No generated sound. Original recordings are identified by their Freesound IDs.
+
+Edits / source times in seconds before speed adjustment, filter cutoffs in Hz
+deck-left.wav  #778409 0.000–0.331 (1.08x, 65–7500Hz) + #834029 0.025–0.264 (1.04x, 210–8500Hz)
+deck-right.wav  #778410 0.000–0.345 (1.11x, 65–7600Hz) + #834029 1.093–1.401 (1.07x, 210–8300Hz)
+eva-left.wav  #770084 1.451–1.803 (1.05x, 54–2540Hz) + #750796 0.392–0.762 (1.14x, 98–2140Hz)
+eva-right.wav  #770084 2.169–2.550 (1.08x, 54–2540Hz) + #750796 1.251–1.562 (1.01x, 105–2010Hz)
+handset-release.wav  #760245 0.000–0.429 (1x, 330–8500Hz)
+push-to-talk.wav  #336887 1.198–1.353 (1x, 180–10700Hz) + #828202 0.000–0.157 (1x, 550–7800Hz)
+harness-clasp.wav  #384406 0.580–0.915 (1x, 90–11000Hz) + #50900 0.216–0.462 (1x, 80–11000Hz)
+visor-seal.wav  #778079 0.101–0.404 (0.91x, 130–7500Hz) + #328103 0.021–0.414 (0.88x, 65–14000Hz) + #545521 2.243–2.503 (0.97x, 152–12000Hz)
+panel-push.wav  #613919 2.452–2.717 (1x, 123–10500Hz)
+relay.wav  #112844 1.463–1.830 (1x, 110–10350Hz)
+shortwave.wav  #257880 1.020–1.940 (1x, 270–6100Hz)
+ventilation.wav  #273193 1.600–12.600 (1x, 45–12600Hz)
+hull.wav  #398850 3.600–14.300 (1x, 29–1200Hz)
+pressure-door-open.wav  #349135 0.582–1.217 (1.08x, 50–11300Hz) + #349136 2.770–3.420 (1.22x, 240–11100Hz) + #349135 1.266–1.580 (1.23x, 73–8700Hz)
+pressure-door-shut.wav  #349136 7.514–8.586 (1.59x, 50–9100Hz) + #349135 0.667–1.036 (1.04x, 110–7300Hz) + #407320 3.307–3.709 (1.31x, 48–7400Hz)
+valve-and-line.wav  #349136 1.953–4.786 (1.03x, 80–9200Hz) + #211096 0.740–3.760 (1x, 160–10100Hz) + #185515 0.000–0.202 (0.82x, 134–7500Hz)
+chassis-kick.wav  #640204 0.169–0.678 (1.21x, 51–4500Hz) + #556648 1.411–1.778 (1x, 100–9900Hz)
+module-detent.wav  #545521 2.233–2.551 (0.94x, 130–12500Hz) + #556648 1.407–1.860 (1.17x, 65–8400Hz)
+panel-rattle.wav  #849797 2.238–2.907 (1x, 107–9400Hz)
+
+Original recordings / author, primary source, public preview, license
+
+#50900  car seatbelt clicking.wav by RutgerMuller
+https://freesound.org/people/RutgerMuller/sounds/50900/
+https://cdn.freesound.org/previews/50/50900_179538-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#112844  rotary_swich_relay.wav by xdrav
+https://freesound.org/people/xdrav/sounds/112844/
+https://cdn.freesound.org/previews/112/112844_1965075-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#185515  Air compressor valve by soneproject
+https://freesound.org/people/soneproject/sounds/185515/
+https://cdn.freesound.org/previews/185/185515_2127539-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#211096  Pressure Hiss by unfa
+https://freesound.org/people/unfa/sounds/211096/
+https://cdn.freesound.org/previews/211/211096_1038806-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#257880  Short Wave Radio Noise 1 by zmobie
+https://freesound.org/people/zmobie/sounds/257880/
+https://cdn.freesound.org/previews/257/257880_3262745-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#273193  Industrial ventilation at hydroelectric plant by Exacom
+https://freesound.org/people/Exacom/sounds/273193/
+https://cdn.freesound.org/previews/273/273193_4789698-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#328103  Click of a Motorcycle Helmet Visor by rylandbrooks
+https://freesound.org/people/rylandbrooks/sounds/328103/
+https://cdn.freesound.org/previews/328/328103_1939831-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#336887  Radio Switch.wav by Skardale
+https://freesound.org/people/Skardale/sounds/336887/
+https://cdn.freesound.org/previews/336/336887_3442231-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#349135  Tilt Train Door Open 2A by Yoyodaman234
+https://freesound.org/people/Yoyodaman234/sounds/349135/
+https://cdn.freesound.org/previews/349/349135_2792951-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#349136  Tilt Train Door Close 3A by Yoyodaman234
+https://freesound.org/people/Yoyodaman234/sounds/349136/
+https://cdn.freesound.org/previews/349/349136_2792951-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#384406  Seat belt unbuckle & buckling by Caitlin_100
+https://freesound.org/people/Caitlin_100/sounds/384406/
+https://cdn.freesound.org/previews/384/384406_5407590-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#398850  170722_MediumFerry_BelowDeck_F.wav by blaukreuz
+https://freesound.org/people/blaukreuz/sounds/398850/
+https://cdn.freesound.org/previews/398/398850_623488-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#407320  metal hinge deadbolt latch slide open close door wall tight hallway echo.wav by kyles
+https://freesound.org/people/kyles/sounds/407320/
+https://cdn.freesound.org/previews/407/407320_612689-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#545521  briefcase latch open close click.wav by rsellick
+https://freesound.org/people/rsellick/sounds/545521/
+https://cdn.freesound.org/previews/545/545521_6233742-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#556648  Foley_Object_Toolbox_Metal_Drop_Mono.wav by Nox_Sound
+https://freesound.org/people/Nox_Sound/sounds/556648/
+https://cdn.freesound.org/previews/556/556648_9250976-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#613919  Push button by xkeril
+https://freesound.org/people/xkeril/sounds/613919/
+https://cdn.freesound.org/previews/613/613919_13504080-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#640204  Heavy Metal Thud on Ground by 7of9Designs
+https://freesound.org/people/7of9Designs/sounds/640204/
+https://cdn.freesound.org/previews/640/640204_12131847-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#750796  Dirt Footsteps 3 by simonjeffery13
+https://freesound.org/people/simonjeffery13/sounds/750796/
+https://cdn.freesound.org/previews/750/750796_1326393-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#760245  Walkie-talkie end of transmission by LukaCafuka
+https://freesound.org/people/LukaCafuka/sounds/760245/
+https://cdn.freesound.org/previews/760/760245_16236894-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#770084  Footsteps Rock - Dry floor, walk & run by Vrymaa
+https://freesound.org/people/Vrymaa/sounds/770084/
+https://cdn.freesound.org/previews/770/770084_13973196-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#778079  Zipper_Backpack_Medium Handling_01 by BlondPanda
+https://freesound.org/people/BlondPanda/sounds/778079/
+https://cdn.freesound.org/previews/778/778079_8927049-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#778409  Boots_On_Hollow_Metal_Deep_11 by BlondPanda
+https://freesound.org/people/BlondPanda/sounds/778409/
+https://cdn.freesound.org/previews/778/778409_8927049-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#778410  Boots_On_Hollow_Metal_Deep_12 by BlondPanda
+https://freesound.org/people/BlondPanda/sounds/778410/
+https://cdn.freesound.org/previews/778/778410_8927049-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#828202  Button Beeps by IENBA
+https://freesound.org/people/IENBA/sounds/828202/
+https://cdn.freesound.org/previews/828/828202_9616576-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#834029  Footsteps On Metal by IENBA
+https://freesound.org/people/IENBA/sounds/834029/
+https://cdn.freesound.org/previews/834/834029_9616576-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/
+
+#849797  Metal Rattles by IENBA
+https://freesound.org/people/IENBA/sounds/849797/
+https://cdn.freesound.org/previews/849/849797_9616576-hq.mp3
+http://creativecommons.org/publicdomain/zero/1.0/

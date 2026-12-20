@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="864" height="988" viewBox="0 0 864 988" role="img" aria-labelledby="name info">
+  <title id="name">ACT 2 송신 박자 A안 · 작업등 차광 비교</title>
+  <desc id="info">동일한 첫 시험 1.86초. A와 W 입력이 끝나 세로선이 D 판정 구간에 있다. 두 화면은 작업등의 빛을 가리는 범위만 다르다.</desc>
+  <style>
+    text { font-family: system-ui, "Malgun Gothic", sans-serif; font-size: 16px; fill: #acbcbd }
+    .label { font-size: 18px; font-weight: 600; fill: #e5f1f1 }
+    .mono { font-family: Consolas, "Courier New", monospace; letter-spacing: .5px }
+    .key { font-family: Consolas, monospace; font-size: 38px; font-weight: bold; fill: #cedbdc }
+    .arrow { font-size: 23px }
+    .fine { font-size: 14px }
+    .hit text, .signal { fill: #9ee9e2 }
+    .now { fill: #f4be75 }
+  </style>
+  <defs>
+    <!-- The scale, input and waveform are shared by both glass treatments. -->
+    <linearGradient id="case" x2=".2" y2="1">
+      <stop stop-color="#181f22"/><stop offset=".1" stop-color="#101618"/>
+      <stop offset=".7" stop-color="#0b1012"/><stop offset="1" stop-color="#090d0f"/>
+    </linearGradient>
+    <linearGradient id="seat" x2="0" y2="1">
+      <stop stop-color="#010203"/><stop offset=".85" stop-color="#060607"/>
+      <stop offset=".98" stop-color="#1d282b"/><stop offset="1" stop-color="#455257"/>
+    </linearGradient>
+    <radialGradient id="phosphor" cy=".55" r=".66">
+      <stop stop-color="#0a1919"/><stop offset="1" stop-color="#04090a"/>
+    </radialGradient>
+    <linearGradient id="rail" x2="0" y2="1">
+      <stop stop-color="#0e1719"/><stop offset="1" stop-color="#070c0e"/>
+    </linearGradient>
+    <linearGradient id="active" x2="0" y2="1">
+      <stop stop-color="#271f15"/><stop offset="1" stop-color="#130f0a"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#000" stop-opacity=".82"/><stop offset=".05" stop-color="#000" stop-opacity=".12"/>
+      <stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="spill" gradientUnits="userSpaceOnUse" x1="26" y1="65" x2="355" y2="250">
+      <stop stop-color="#b7c9da" stop-opacity=".18"/>
+      <stop offset=".75" stop-color="#93aec3" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#93aec3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tube" x2="0" y2="1">
+      <stop stop-color="#d2e6ec" stop-opacity=".06"/>
+      <stop offset=".3" stop-color="#c4dbe6" stop-opacity=".38"/>
+      <stop offset=".84" stop-color="#a7c1ce" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#a7c1ce" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="halo" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="soft" x="-40%" y="-120%" width="180%" height="340%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="dust" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".59" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="grids" width="75" height="29.4" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H75" stroke="#172828"/><path d="M.5 0V29.4" stroke="#263d3d"/>
+    </pattern>
+    <pattern id="rule" width="75" height="147" patternUnits="userSpaceOnUse">
+      <path d="M.5 137v10" stroke="#829996"/>
+      <path d="M15 142v5M30 142v5M45 142v5M60 142v5" stroke="#546767"/>
+      <path d="M.5 74.5v7M15 74.5v7M30 74.5v7M45 74.5v7M60 74.5v7" stroke="#415150"/>
+    </pattern>
+    <path id="burst" d="M0 53 h20 q2 -2 4 0 t4 0 c2 -5 3 -5 5 0 s3 14 5 0
+      s4 -34 6 0 s4 42 6 0 s4 -42 6 0 s4 34 6 0
+      s3 -14 5 0 s3 5 5 0 q2 -2 4 0 t4 0 h20"/>
+    <g id="wave" fill="none" stroke="#9ee9e2" stroke-width="1.2" stroke-linejoin="round" transform="scale(1.5 1.47)">
+      <use xlink:href="#burst"/><use xlink:href="#burst" x="100"/><use xlink:href="#burst" x="200"/>
+      <path d="M300 53H349L350 23Q351 19 353 25H449L450 55Q451 57 453 53H500"/>
+    </g>
+    <g id="plot">
+      <rect width="750" height="147" fill="url(#phosphor)"/>
+      <rect width="750" height="147" fill="url(#grids)"/>
+      <rect width="750" height="147" fill="url(#rule)"/>
+      <use xlink:href="#wave" opacity=".45" filter="url(#halo)"/>
+      <use xlink:href="#wave"/>
+      <rect x="321" width="108" height="147" fill="#f4be75" fill-opacity=".07"/>
+      <path d="M321 0v147M429 0v147" stroke="#f4be75" stroke-dasharray="4 3"/>
+      <path d="M354 0v147" stroke="#e5f1f1" stroke-width="2"/>
+      <path d="M346 0h16l-8 10zM346 147h16l-8 -10z" fill="#e5f1f1"/>
+    </g>
+    <g id="keys" text-anchor="middle">
+      <rect width="750" height="116" fill="url(#rail)"/>
+      <path d="M0 0h750M150 0v116M300 0v116M450 0v116M600 0v116" stroke="#25383a"/>
+      <g class="hit">
+        <text class="arrow" x="75" y="29">←</text><text class="key" x="75" y="73">A</text>
+        <text class="fine" x="75" y="101">✓ 완료</text>
+        <text class="arrow" x="225" y="29">↑</text><text class="key" x="225" y="73">W</text>
+        <text class="fine" x="225" y="101">✓ 완료</text>
+      </g>
+      <rect x="300.5" y=".5" width="149" height="115" fill="url(#active)" stroke="#aa865b"/>
+      <path d="M300 1h150" stroke="#f4be75" stroke-width="2"/>
+      <text class="arrow now" x="375" y="29">→</text>
+      <rect x="350" y="38" width="50" height="42" rx="2" fill="#f4be75"/>
+      <text class="key" x="375" y="73" style="fill:#10191d">D</text>
+      <text class="fine now" x="375" y="101">누르기</text>
+      <text x="525" y="29">송신</text><text class="key" x="525" y="73">E</text>
+      <text class="fine" x="525" y="101">누르기</text>
+      <text x="675" y="29">해제</text><text class="key" x="675" y="73">E</text>
+      <text class="fine" x="675" y="101">떼기</text>
+    </g>
+    <clipPath id="glass"><rect x="25" y="56" width="750" height="263" rx="2"/></clipPath>
+    <g id="instrument">
+      <rect width="800" height="400" fill="url(#case)" rx="5"/>
+      <rect width="800" height="400" opacity=".035" filter="url(#dust)"/>
+      <path d="M3 1H797" stroke="#334046"/>
+      <g transform="translate(23 16)" stroke="#9ee9e2" stroke-width="1.7" fill="none">
+        <path d="M15 10v12M10 22h10M10 5q-5 5 0 10M20 5q5 5 0 10M6 2q-8 8 0 16M24 2q8 8 0 16"/>
+        <circle cx="15" cy="10" r="2" fill="#9ee9e2"/>
+      </g>
+      <text class="signal" x="62" y="34">첫 시험</text>
+      <text class="fine" x="635" y="34">박자 간격</text>
+      <text class="mono" x="775" y="34" text-anchor="end" style="fill:#e5f1f1">1.0 초</text>
+      <rect x="21" y="51" width="758" height="272" rx="5" fill="url(#seat)"/>
+      <rect x="23" y="53" width="754" height="268" rx="4" fill="#020303" stroke="#111718"/>
+      <use xlink:href="#plot" x="25" y="56"/>
+      <use xlink:href="#keys" x="25" y="203"/>
+      <rect x="25" y="56" width="750" height="263" fill="url(#lip)"/>
+      <path d="M26 56H774" stroke="#334348" opacity=".57"/>
+      <text x="24" y="367" class="now" style="font-size:26px;font-weight:650">지금 D 누르기</text>
+      <text x="305" y="364">세로선이 점선 사이에 오면 누르세요.</text>
+    </g>
+    <!-- A slatted task lamp, reflected in the glass. Only the flag changes. -->
+    <g id="lamp" clip-path="url(#glass)">
+      <rect x="25" y="56" width="750" height="263" fill="url(#spill)"/>
+      <g transform="translate(0 111) rotate(-15)" filter="url(#soft)" opacity=".82">
+        <rect x="-8" y="0" width="85" height="29" fill="url(#tube)"/>
+        <rect x="91" y="0" width="108" height="29" fill="url(#tube)"/>
+        <rect x="213" y="0" width="116" height="29" fill="url(#tube)"/>
+        <rect x="343" y="0" width="100" height="29" fill="url(#tube)"/>
+      </g>
+      <path d="M26 57h290M26 57v116" fill="none" stroke="#d0e7f4" stroke-opacity=".22"/>
+    </g>
+    <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="47" y1="61" x2="98" y2="127">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="hood" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="400">
+      <rect width="800" height="400" fill="url(#shade)"/>
+    </mask>
+  </defs>
+
+  <rect width="864" height="988" fill="#050709"/>
+  <text class="label" x="32" y="36">①　작업등 노출</text>
+  <text class="fine" x="832" text-anchor="end" y="36">첫 시험　·　1.86초　·　800 × 400</text>
+  <g transform="translate(32 58)">
+    <use xlink:href="#instrument"/><use xlink:href="#lamp"/>
+  </g>
+  <path d="M32 491H832" stroke="#242d30"/>
+  <text class="label" x="32" y="528">②　작업등 차광</text>
+  <text class="fine" x="832" text-anchor="end" y="528">첫 시험　·　1.86초　·　800 × 400</text>
+  <g transform="translate(32 550)">
+    <use xlink:href="#instrument"/><use xlink:href="#lamp" mask="url(#hood)"/>
+  </g>
+</svg>

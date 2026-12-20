@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECOND MAN · 첫 교신</title>
+<style>/* styles */</style>
+</head>
+<body>
+<div id="loading" role="status" aria-live="polite">
+  <div>LOADING<div class="load-track"><div></div></div><span>리소스 준비 중</span></div>
+</div>
+<canvas aria-label="착륙선 조종석과 월면" tabindex="0"></canvas>
+<canvas id="tear" hidden aria-hidden="true"></canvas>
+<div id="helmet" hidden><div id="comm"><span id="link"></span><b id="bars"></b></div></div>
+<div id="puzzle" role="region" aria-label="임무 장치" hidden></div>
+<div id="hud" hidden>
+  <div id="status"><i></i><span id="area"></span><small id="detail"></small></div>
+  <aside id="navigation" hidden aria-label="조작 안내">
+    <strong>조작 안내</strong>
+    <div><span><svg viewBox="0 0 24 30" width="19" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="1" width="18" height="28" rx="9"/><path d="M12 6v6" stroke-width="2.5" stroke-linecap="round"/></svg>마우스 이동</span>시점 변경</div>
+    <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>걷기</div>
+    <div><span><kbd class="shift">Shift</kbd></span>달리기</div>
+  </aside>
+  <div id="action"><kbd>E</kbd><span></span></div>
+  <div id="text" hidden><em></em><span></span></div>
+  <div id="help"></div>
+  <aside id="demo-end" role="status" hidden>
+    <small>SECOND MAN</small>
+    <strong>데모 버전이 끝났습니다.</strong>
+    <div>다시 플레이하려면 <kbd>R</kbd>을 눌러 주세요.</div>
+  </aside>
+</div>
+<video id="intro" preload="metadata" playsinline disablepictureinpicture hidden aria-label="오프닝 · AI 음성, 한국어 자막" src="../../assets/opening/v1.1-H/SECOND-MAN-Opening-H-RT.mp4"></video>
+<main hidden id="menu" class="title" aria-label="SECOND MAN">
+  <section>
+    <div class="ribbon"><i></i>LUNAR DESCENT &nbsp; / &nbsp; CREW 02</div>
+    <h1>SECOND<br>MAN</h1>
+    <h2>첫 교신</h2>
+    <p>마우스 이동 또는 방향키로 둘러보기<br>WASD 이동 · F 자동 이동 · E 조작</p>
+    <button id="play" disabled>START GAME</button>
+    <button id="credit">CREDIT</button>
+    <button id="compare" disabled>시안 비교　V</button>
+    <button id="restart" hidden>처음부터</button>
+    <div><button id="fast" disabled>착륙 진동 · 보행 테스트　T</button></div>
+    <div class="options"><button id="shake">착륙 진동 80%</button><button id="bob">보행 흔들림 80%</button><button id="audio">소리 켜짐</button></div>
+    <small id="notice">붉은 경고등과 화면 흔들림이 있습니다. 오프닝 독백은 AI 음성입니다.</small>
+    <div class="chapters">길게 누르기 <b>1</b> 오프닝 <b>2</b> 착륙 <b>3</b> 선내 준비 <b>4</b> 월면 통신 <b>5</b> 임무 02 <b>6</b> 배전반 <b>7</b> 단독 귀환</div>
+  </section>
+  <footer><span>FREESOUND · CC0</span><span><a href="https://www.scottbuckley.com.au/library/petrichor/" target="_blank" rel="noopener">Petrichor</a> / Scott Buckley · <a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1100711" target="_blank" rel="noopener">The Hive</a>　/　Kevin MacLeod　·　<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></footer>
+</main>
+<dialog id="credits" aria-label="Credit">
+  <h2>CREDIT</h2>
+  <p id="sources"></p>
+  <p>Pretendard · SIL Open Font License<br>오프닝 독백 · AI 음성</p>
+  <form method="dialog"><button>BACK</button></form>
+</dialog>
+<section id="board" aria-label="장면별 시안 비교" hidden>
+  <header><div><small>SECOND MAN　 /　 E01</small><h2>장면별 시안 비교</h2></div><button id="back">메뉴로　Esc</button></header>
+  <div id="legend"><small>장면</small><span>01　기준안</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+  <div id="list"></div>
+  <div id="note"><b id="tipTitle"></b><span id="tip"></span></div>
+  <div id="apply"><span>내 조합　<strong id="code"></strong></span><button id="copy">조합 복사</button><button id="clear">모두 ①로</button><button id="use">이 조합으로 시작　→</button></div>
+</section>
+<section id="strip" hidden aria-label="시안 재생">
+  <div id="controls"><button id="overview">‹　전체 보기</button><strong id="take-name"></strong><span id="marker"></span><button id="switch-motion" hidden></button><button id="gaze" hidden></button><button id="motion-on" hidden></button><button id="device"></button><button id="silent"></button><button id="retry-shot"></button></div>
+  <div id="transport"><div id="progress"></div><div id="variants"></div><div id="caption"><span id="about"></span><span>1 – 5　시안 선택　　 Esc　목록</span></div></div>
+</section>
+<div id="jump" role="status" hidden></div>
+<script>/* bundle */</script>
+</body>
+</html>

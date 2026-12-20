@@ -1,0 +1,112 @@
+{
+  "clips": {
+    "footstep_concrete_001": "deck-left.wav",
+    "footstep_concrete_003": "deck-right.wav",
+    "footstep_snow_001": "eva-left.wav",
+    "footstep_snow_004": "eva-right.wav",
+    "glitch_002": "handset-release.wav",
+    "select_002": "push-to-talk.wav",
+    "switch_004": "harness-clasp.wav",
+    "impactSoft_medium_001": "visor-seal.wav",
+    "click_003": "panel-push.wav",
+    "confirmation_002": "relay.wav",
+    "computerNoise_003": "shortwave.wav",
+    "spaceEngineLow_002": "ventilation.wav",
+    "spaceEngineLarge_000": "hull.wav",
+    "doorOpen_001": "pressure-door-open.wav",
+    "doorClose_001": "pressure-door-shut.wav",
+    "thrusterFire_002": "valve-and-line.wav",
+    "impactMetal_heavy_002": "chassis-kick.wav",
+    "impactMetal_light_002": "module-detent.wav",
+    "impactPlate_light_000": "panel-rattle.wav"
+  },
+  "fx": {
+    "rx": [
+      "glitch_002",
+      0.205,
+      0.93,
+      0.13
+    ],
+    "tx": [
+      "select_002",
+      0.285,
+      0.92,
+      -0.085
+    ],
+    "buckle": [
+      "switch_004",
+      0.365,
+      0.89,
+      0.19
+    ],
+    "suit": [
+      "impactSoft_medium_001",
+      0.358,
+      0.92,
+      -0.14
+    ],
+    "click": [
+      "click_003",
+      0.24,
+      0.94,
+      0
+    ],
+    "confirm": [
+      "confirmation_002",
+      0.28,
+      0.91,
+      0.02
+    ],
+    "save": [
+      "click_003",
+      0.245,
+      0.79,
+      -0.52
+    ],
+    "static": [
+      "computerNoise_003",
+      0.16,
+      1,
+      -0.08,
+      0.35
+    ],
+    "open": [
+      "doorOpen_001",
+      0.33,
+      0.97,
+      0.045
+    ],
+    "close": [
+      "doorClose_001",
+      0.36,
+      1.0,
+      -0.035
+    ],
+    "air": [
+      "thrusterFire_002",
+      0.278,
+      0.98,
+      0.03,
+      2.8
+    ],
+    "vent": [
+      "thrusterFire_002",
+      0.168,
+      1.09,
+      0.19,
+      1.65
+    ],
+    "clack": [
+      "impactMetal_light_002",
+      0.37,
+      0.97,
+      -0.085
+    ],
+    "settle": [
+      "impactPlate_light_000",
+      0.14,
+      0.944,
+      0.34
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECOND MAN · 임무 공간</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:14px/1.5 Pretendard,sans-serif;color:#e7e6e1;background:#080a0c;--tan:#f0cca3;--line:#ffffff29}
+body{margin:0;overflow:hidden;user-select:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button{font:inherit;font-size:13px;color:#bfc2c3;cursor:pointer;border:0;border-radius:5px;background:transparent;padding:9px 13px;white-space:nowrap}
+button:hover{color:white;background:#fff1}
+button[aria-pressed=true]{background:#ffffff17;color:var(--tan)}
+button:focus-visible{outline:2px solid var(--tan)}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;padding:22px 3.1vw;pointer-events:none}
+header{top:0;justify-content:space-between;background:linear-gradient(#040507ed,transparent);padding-bottom:46px}
+strong{font:600 13px Pretendard,sans-serif;letter-spacing:.28em;display:flex;align-items:center;gap:12px}
+svg{width:30px;stroke:#f1efed;fill:none}
+strong small{letter-spacing:.06em;font-weight:400;font-size:12px;color:#b7b9bd;border-left:1px solid var(--line);padding-left:16px}
+nav,section{display:flex;background:#0c0e11d9;gap:2px;pointer-events:auto;border:1px solid var(--line);border-radius:8px;padding:3px;align-items:center}
+section span{font-size:12px;color:#dcdfdf;min-width:110px;text-align:center;padding:0 12px}
+footer{bottom:0;flex-direction:column;gap:13px;padding-top:42px;background:linear-gradient(transparent,#050608ef)}
+nav{max-width:97vw}
+nav b{font:12px Pretendard,sans-serif;color:#979ca0;padding-right:8px}
+nav [aria-pressed=true] b{color:var(--tan)}
+#guide,#event{font-size:12px;color:#c8ccc9;text-shadow:0 1px 3px black,0 0 6px black}
+#event{font-size:14px;color:white;background:#07090cc7;padding:7px 13px;border-radius:4px;pointer-events:auto}
+#event:empty{visibility:hidden}
+#event:before{content:"E";display:inline-block;color:var(--tan);border:1px solid #ffdaa776;border-radius:3px;padding:0 6px;margin-right:10px}
+#loader{position:fixed;inset:45% 6% auto;text-align:center}
+#looks{display:flex;gap:4px;pointer-events:auto;background:#080a0ce8;padding:2px;border-radius:6px}
+#looks[hidden]{display:none}
+#looks:not([hidden])+#event{display:none}
+body.clear header,body.clear footer{display:none}
+@media(max-width:1170px){nav button{padding:8px}nav b{display:none}strong small{display:none}}
+@media(max-width:940px){
+  header{padding:9px;justify-content:center}section{flex-wrap:wrap;justify-content:center}strong{display:none}section button{padding:8px}
+  footer{padding:16px 6px 8px;gap:6px}nav{flex-wrap:wrap;justify-content:center}
+  nav button{font-size:12px}#guide{font-size:11px;text-align:center}
+  section span{min-width:0;font-size:10px;padding:0 5px;max-width:84px}section button{padding:6px;font-size:11px}
+}
+</style></head>
+<body>
+<canvas tabindex="0" aria-label="임무 공간 둘러보기"></canvas>
+<div id="loader">착륙선과 전초기지를 준비하는 중입니다</div>
+<header>
+<strong><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke-width="1.5"/><path d="M14 5v26M21 5v26" stroke-width="2.5"/><path d="M1 24l34-12" stroke-width="1.9"/></svg>SECOND MAN <small>임무 공간 검토</small></strong>
+<section aria-label="상태 미리보기"><span id="stage"></span><button id="power">전력 투입</button><button id="lost">두절 후</button><button id="watch" title="배전반에서 시선을 돌렸다가 돌아오세요 (G)">시선 시험</button><button id="crew">공동 귀환</button><button id="journal" title="공동 귀환 일지 (J)">일지</button><button id="hide" aria-label="안내 숨기기" title="H 또는 두 번 클릭">⛶</button></section>
+</header>
+<footer>
+<div id="looks" hidden><button id="skin" aria-pressed="true">V　외피 시안</button><button id="side" aria-pressed="false">T　측면광</button><button id="detail" aria-pressed="false">F　엔진 쪽</button></div>
+<button id="event"></button>
+<nav aria-label="시점 바로가기"></nav>
+<div id="guide">WASD 이동　·　드래그 시선　·　E 상호작용　·　R 정면　·　H 안내 숨김　·　1–9 시점　·　0 착륙선</div>
+</footer>
+<script>/* bundle */</script></body></html>

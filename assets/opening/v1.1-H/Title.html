@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECOND MAN · 타이틀 비교</title>
+<style>
+:root{color-scheme:dark;--ink:#e5edf0;--dim:#98a8b1;--cold:#a8cee3;--line:#34404a;--panel:#11171d}
+*{box-sizing:border-box}
+body{margin:0;background:#080b10;color:var(--ink);font:15px Pretendard,'Malgun Gothic',sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,max(750px,calc((100svh - 180px)*16/9)));padding:0 14px}
+header,.deck,footer,nav{display:flex;align-items:center;gap:16px}
+header{height:48px;color:var(--dim);font-size:13px}
+h1{font:300 15px Pretendard,'Segoe UI',sans-serif;color:var(--ink);letter-spacing:.25em;margin:0}
+output,b{font:15px Consolas,monospace;color:var(--cold)}
+output{margin-left:auto;font-variant-numeric:tabular-nums}
+#film{position:relative;aspect-ratio:16/9;background:black;cursor:pointer}
+video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;opacity:0}
+video.live{opacity:1}
+.deck{height:55px;gap:12px}
+button{cursor:pointer;color:var(--dim);background:none;border:0;padding:10px 8px;font:inherit;white-space:nowrap}
+button:hover,button[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+:focus-visible{outline:2px solid var(--cold);outline-offset:2px}
+button[aria-pressed=true]{box-shadow:inset 0 -2px var(--cold)}
+button b{margin-right:10px;color:inherit}
+button[aria-pressed=true] b{color:var(--cold)}
+#play{color:var(--ink);width:36px;padding:9px;font:16px monospace}
+#track{position:relative;flex:1;height:42px;--played:0%}
+#track svg,#seek{width:100%;height:100%;position:absolute;inset:0}
+#track path{stroke:var(--line);fill:none;stroke-width:1.75}
+#track .progress path{stroke:var(--cold)}
+.progress{clip-path:inset(0 calc(100% - var(--played)) 0 0)}
+#track:before,#track:after{content:"";width:1px;position:absolute;top:1px;bottom:1px;background:var(--ink);left:var(--played)}
+#track:before{left:56.3%;top:0;bottom:auto;width:0;height:0;border:4px solid transparent;border-top-color:var(--cold);background:none;transform:translateX(-50%)}
+input{opacity:0;cursor:pointer;margin:0}
+#track:focus-within{outline:1px solid var(--cold)}
+footer{justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:6px 0 12px}
+nav{gap:4px}nav button{padding:12px 15px}a{color:var(--dim);text-decoration:none;font-size:13px}a:hover{color:var(--ink)}
+@media(max-width:790px){main{padding:0 8px}footer{flex-wrap:wrap}nav{width:100%;justify-content:space-between}nav button{flex:1;padding:12px 3px}button,header{font-size:13px}.deck{gap:2px}.fps{display:none}h1{font-size:12px}header{gap:9px}}
+</style>
+<main>
+<header><h1>SECOND MAN</h1>타이틀 비교<output id="clock">00:43.170</output><span class="fps">24 fps</span></header>
+<div id="film">
+<video playsinline preload="auto" src="Title-A.mp4"></video>
+<video class="live" playsinline preload="auto" src="Title-B.mp4?v=800"></video>
+<video playsinline preload="auto" src="Title-C.mp4"></video>
+</div>
+<section class="deck" aria-label="재생">
+<button id="play" aria-label="재생" title="재생 또는 정지 · 스페이스">▶</button>
+<div id="track">
+<input type="range" aria-label="영상 위치" id="seek" min="0" max="9.05" step=".001" value="5.17">
+</div>
+<button id="sound" title="음소거 전환">소리 켬</button>
+</section>
+<footer>
+<nav aria-label="같은 시각에서 시안 전환">
+<button aria-pressed="false"><b>A</b>가로 밀림</button>
+<button aria-pressed="true"><b>B</b>글자별 수신 · 최종</button>
+<button aria-pressed="false"><b>C</b>이중 잔상</button>
+</nav>
+<nav aria-label="구간">
+<button id="all">38초부터</button>
+<button id="loop" aria-pressed="false">제목 반복</button>
+<a href="SECOND-MAN-Opening-H-RT.mp4">본편 ↗</a>
+</nav>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const videos=[...document.querySelectorAll('video')]
+const choices=[...document.querySelectorAll('nav:first-child button')]
+const levels=[43,38,37,34,39,46,40,40,48,65,72,76,79,79,69,59,61,48,52,59,73,74,79,74,68,59,58,65,69,68,70,71,69,76,78,75,74,77,72,68,74,82,77,70,72,65,53,63,80,76,71,69,60,62,64,72,75,68,69,81,69,57,60,60,58,68,77,67,58,51,48,44,48,59,68,67,68,67,56,61,65,71,90,90,94,86,79,69,70,81,87,86,78,63,70,73,76,80,57,60,63,62,68,78,85,80,71,58,55,58,57,52,52,56,54,50,49,54,54,55,64,83,90,85,63,57,63,66,64,63,66,68,66,52,57,56,61,58,56,49,46,45,42,54,45,49,50,48,53,48,51,53,48,48,51,41,37,37,36,40,40,41,42,41,41,43,55,50,53,57,54,56,59,62,58,33,30,41,45,45,44,17,46,74,71,72,77,78,82,77,81,77,76,76,70,75,77,73,77,76,76,76,80,68,67,70,72,69,69,51,39,41,40,40,44,67,65,59,72,77,69,70,68,71,78,64,51,47,45,46,53,62,64,73,67,47,47,47,75,68,78,75,68,68,61,59,69,60,43,39,41,38,39,46,57,59,61,65,65,64,52,46,47,48,74,70,74,64,75,71,65,63,64,71,61,68,64,60,51,54,54,53,53,52,51,51,51,50,50,49,49,49,48,48,48,47,47,47,46,46,46,46,46,45,45,45,45,45,45,45,45,44,44,44,44,44,44,44,44,44,44,44,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,42,43,43,42,43,42,43,42,40,36,32,27,22,17,11,6,2,0,0,0,0,0,0,0,0,0,0,0]
+const path=levels.map((level,i)=>'M'+(i*3+1.5)+' '+(50-level*.44)+'v'+Math.max(2,level*.88)).join('')
+for(const cls of ['base','progress']){
+  $('track').insertAdjacentHTML('afterbegin','<svg class="'+cls+'" viewBox="0 0 1140 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+path+'"/></svg>')
+}
+let video=videos[1],loop=false,muted=false,initial=true,frame=0
+function show(){
+  const t=video.currentTime
+  $('track').style.setProperty('--played',t/9.05*100+'%')
+  $('seek').value=t
+  $('clock').value='00:'+(38+t).toFixed(3)
+  $('play').textContent=video.paused?'▶':'Ⅱ'
+  $('play').setAttribute('aria-label',video.paused?'재생':'일시 정지')
+}
+function tick(){
+  cancelAnimationFrame(frame)
+  if(loop&&video.currentTime>=7.85&&!video.paused)video.currentTime=4.62
+  show()
+  if(!video.paused)frame=requestAnimationFrame(tick)
+}
+function start(t){
+  initial=false
+  if(t!==undefined)video.currentTime=t
+  video.play().catch(e=>{if(e.name!=='AbortError')$('clock').value='MP4를 열 수 없습니다'})
+}
+function toggle(){
+  if(!video.paused)video.pause()
+  else start(initial||video.ended?(loop?4.62:0):undefined)
+}
+function select(index){
+  if(video===videos[index])return
+  const t=video.currentTime,playing=!video.paused
+  video.pause()
+  video=videos[index]
+  video.muted=muted
+  video.currentTime=t
+  choices.forEach((el,i)=>{
+    el.setAttribute('aria-pressed',i===index)
+    videos[i].classList.toggle('live',i===index)
+  })
+  if(playing)start()
+  else show()
+}
+for(const [i,v] of videos.entries()){
+  choices[i].onclick=()=>select(i)
+  for(const name of ['play','pause','seeked','ended'])v.addEventListener(name,()=>{if(v===video)tick()})
+}
+video.currentTime=5.17
+$('seek').oninput=()=>{initial=false;video.currentTime=Number($('seek').value);show()}
+$('all').onclick=()=>{loop=false;$('loop').setAttribute('aria-pressed',false);start(0)}
+$('loop').onclick=()=>{
+  loop=!loop
+  $('loop').setAttribute('aria-pressed',loop)
+  if(loop)start(4.62)
+}
+$('sound').onclick=()=>{
+  muted=!muted
+  video.muted=muted
+  $('sound').textContent=muted?'소리 끔':'소리 켬'
+}
+$('play').onclick=$('film').onclick=toggle
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  const i=['KeyA','KeyB','KeyC'].indexOf(e.code)
+  if(i!==-1)select(i)
+  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+    e.preventDefault()
+    initial=false
+    video.pause()
+    video.currentTime=Math.max(0,Math.min(9.05,video.currentTime+(e.code==='ArrowRight'?1:-1)/24))
+  }
+})
+show()
+</script>
+</html>

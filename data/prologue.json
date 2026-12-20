@@ -1,0 +1,78 @@
+{
+  "title": "SECOND MAN",
+  "version": 1,
+  "basis": "SECOND-MAN-Master.md §06, §07, §09. opening은 V23 비교용이다. 새 오프닝은 D의 G선상의 아리아 편집본을 따른다. landing은 별도 상대 시각이다.",
+  "opening": {
+    "durationSec": 64.56,
+    "referenceFps": 24,
+    "referenceSize": [1280, 720],
+    "music": {
+      "piece": "Clair de lune",
+      "startSec": 1,
+      "fadeInSec": 0.58
+    },
+    "shots": [
+      { "atSec": 0, "event": "black", "note": "암전과 정적" },
+      { "atSec": 7.095, "event": "earthFadeIn", "untilSec": 10.952, "note": "첫 자막이 사라진 뒤 지구가 보인다." },
+      { "atSec": 9, "event": "shipAppears", "centerPx": [640, 360], "lengthPx": 8.28 },
+      { "atSec": 14.55, "event": "shipLeavesCenter", "note": "지구 중심에서 벗어나기 시작한다." },
+      { "atSec": 17.5, "event": "shipSilhouette", "lengthPx": 66.46 },
+      { "atSec": 20, "event": "cameraRetreat", "note": "화각을 넓히며 달을 향한다. 버너 소리가 커진다." },
+      { "atSec": 29.5, "event": "closestApproach", "lengthPx": 582, "note": "지구는 왼쪽 아래, 선체는 중앙, 달은 오른쪽 위. 통과 중에도 움직인다." },
+      { "atSec": 31.125, "event": "earthExits", "untilSec": 32.25 },
+      { "atSec": 34, "event": "burnerAudioFadeOut", "untilSec": 36, "note": "기체가 사라질 때까지 분사광은 유지한다." },
+      { "atSec": 44, "event": "shipExits" },
+      { "atSec": 54, "event": "moonCentered", "diameterToHeight": 0.34, "note": "달을 가운데 멈추고 제목 없이 1.5초 유지한다." },
+      { "atSec": 55.5, "event": "titleFadeIn", "untilSec": 56.375, "aboveMoon": "SECOND", "belowMoon": "MAN" },
+      { "atSec": 61.435, "event": "fadeToBlack", "untilSec": 64.31 }
+    ],
+    "subtitleStyle": {
+      "fadeInSec": 0.28,
+      "fadeOutSec": 0.32,
+      "sizeAt720pPx": 34,
+      "position": "bottom-center"
+    },
+    "narration": [
+      {
+        "startSec": 4.2, "voiceEndSec": 6.72, "subtitleEndSec": 7.095,
+        "en": "Apollo 11. First Man.",
+        "ko": "아폴로 11호, 퍼스트 맨."
+      },
+      {
+        "startSec": 17.5, "voiceEndSec": 19.18, "subtitleEndSec": 19.555,
+        "en": "They crossed the dark for a dream.",
+        "ko": "그들은 꿈을 안고 어둠을 건넜다."
+      },
+      {
+        "startSec": 29.5, "voiceEndSec": 31.336, "subtitleEndSec": 31.711,
+        "en": "We’re heading to the Moon—not for a dream,",
+        "ko": "우리가 달로 향하는 건 꿈 때문이 아니다."
+      },
+      {
+        "startSec": 32.296, "voiceEndSec": 35.46, "subtitleEndSec": 35.835,
+        "en": "but to pull fuel from the dust before Earth’s lights go out.",
+        "ko": "지구의 불이 꺼지기 전에,\n저 먼지 속에서 연료를 캐와야 한다."
+      },
+      {
+        "startSec": 38.35, "voiceEndSec": 39.57, "subtitleEndSec": 39.945,
+        "en": "Half a century later,",
+        "ko": "반세기 만의,"
+      },
+      {
+        "startSec": 41.13, "voiceEndSec": 42.05, "subtitleEndSec": 42.425,
+        "en": "the second step.",
+        "ko": "두 번째 발걸음이다."
+      }
+    ]
+  },
+  "landing": {
+    "timeOrigin": "착륙 진입 순간을 0초로 둔다. 오프닝을 건너뛰어도 같다.",
+    "durationSec": 18.44,
+    "stages": [
+      { "atSec": 0, "event": "lookAround", "note": "E창, 지평선과 오른쪽 동료. 마우스 시점을 즉시 허용한다." },
+      { "atSec": 4, "event": "descent", "note": "고도계와 지형을 같은 높이 값으로 갱신한다." },
+      { "atSec": 12, "event": "touchdown", "silenceSec": 1, "note": "접지 충격은 한 번만 낸다. 진동을 멈춘다." },
+      { "atSec": 14, "event": "unbuckle", "note": "오른쪽 버클, 공조, 첫 마디. 통로와 작업대가 보인다." }
+    ]
+  }
+}

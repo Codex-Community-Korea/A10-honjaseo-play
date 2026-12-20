@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SECOND MAN · 에어록과 선내 장비</title>
+  <link rel="stylesheet" href="./src/ui/equipment.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <canvas id="room" aria-label="에어록 3D 시안. 드래그로 각도를 바꾸고 휠로 확대하세요"></canvas>
+  <p id="waiting" role="status">장비실을 준비하고 있습니다</p>
+  <header>
+    <h1>SECOND MAN<span>에어록과 장비</span></h1>
+    <div class="pair" role="group" aria-label="잠금장치 덮개 비교">
+      <button data-design="guarded" aria-pressed="true">A　보호 덮개</button>
+      <button data-design="exposed" aria-pressed="false">B　구동부 노출</button>
+    </div>
+  </header>
+  <footer>
+    <nav aria-label="세부 위치">
+      <button data-shot="bay" aria-pressed="true">전체</button>
+      <button data-shot="latch">잠금부</button>
+      <button data-shot="kit">수납</button>
+      <button data-shot="rack">통신·배선</button>
+    </nav>
+    <div class="action">
+      <button id="door">해치 열기</button>
+      <input id="motion" type="range" min="0" max="100" value="0" aria-label="해치 작동 위치">
+      <output id="state">잠김</output>
+    </div>
+    <button id="source">실물 근거</button>
+  </footer>
+  <dialog id="refs">
+    <button id="close" aria-label="닫기">닫기　×</button>
+    <h2>에어록과 장비</h2>
+    <p>같은 구도에서 A와 B를 바꿔 보세요. 움직이는 연결축을 보호하는 덮개만 달라집니다. 해치가 닫힌 뒤 핀이 물리는 과정은 하단 막대로 천천히 볼 수 있습니다.</p>
+    <section><b>01　해치</b><p>큰 장갑으로 잡는 손잡이와 가장자리의 작은 걸쇠를 나눴습니다. 선실 쪽 문을 열어도 안쪽의 다음 문은 닫혀 있습니다.</p>
+    <a target="_blank" rel="noopener" href="https://www.nasa.gov/image-article/artemis-ii-astronauts-put-orions-side-hatch-to-the-test/">오리온 해치 시험 사진 ↗</a></section>
+    <section><b>02　수납</b><p>벽의 고정점에서 나온 띠가 가방을 누릅니다. 장비를 꺼내는 손과 지나가는 몸이 부딪히지 않도록 문 앞을 비웠습니다.</p>
+    <a target="_blank" rel="noopener" href="https://www.nasa.gov/image-article/nasa-astronaut-anne-mcclain-works-inside-u-s-quest-airlock/">퀘스트 감압실 사진 ↗</a></section>
+    <section><b>03　통신·배선</b><p>선은 상자에서 끝나지 않고 커넥터, 결속부와 선반으로 이어집니다. 금속의 광택은 자주 잡는 부분에 남겼습니다.</p>
+    <a target="_blank" rel="noopener" href="https://www.nasa.gov/reference/8-0-architecture-vol-2/">NASA 작업 공간과 손잡이 기준 ↗</a></section>
+    <small>드래그로 회전　·　휠로 확대　·　H로 조작부 숨기기</small>
+  </dialog>
+  <script type="module" src="./src/core/equipment/view.js"></script>
+</body>
+</html>

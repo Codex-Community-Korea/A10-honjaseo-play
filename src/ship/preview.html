@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECOND MAN · 03 기체와 3단 태양전지판</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#dfe6ed;background:#070a0e;font:13px/1.4 "Malgun Gothic",sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,nav{display:flex;align-items:center;gap:10px;padding:16px clamp(12px,3vw,40px)}
+header{border-bottom:1px solid #252b33}
+strong{font:700 13px Arial;letter-spacing:.15em}
+b,button[aria-pressed=true]{color:#eeb983}
+span{margin-left:auto;font-size:12px;color:#adb9c4}
+main{flex:1;position:relative;background:radial-gradient(ellipse at 50% 35%,#111720,#04070a);min-height:218px;overflow:hidden}
+canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+nav{border-top:1px solid #252b33;flex-wrap:wrap}
+button{font:inherit;color:#c0cad4;background:#10151b;border:1px solid #2a3440;border-radius:4px;padding:7px 13px;cursor:pointer}
+button:hover{background:#202832}
+button[aria-pressed=true]{border-color:#b58357}
+@media(max-width:650px){header,nav{gap:5px;padding:12px 8px}strong{font-size:11px}span{font-size:11px}nav{justify-content:center}nav span{display:none}button{font-size:12px;padding:6px 9px}}
+
+header{padding-block:11px}
+nav{padding-block:9px;gap:6px}
+.options{display:flex;gap:6px;align-items:center;padding:8px clamp(10px,3vw,40px);background:#0b0f14}
+.options button{font-size:13px;padding:7px 14px}
+#info{color:#b9c8d7}
+#roll{width:clamp(90px,18vw,280px);accent-color:#d8ab7b}
+#angle{color:#cfdae5;min-width:39px;font:12px Consolas,monospace}
+#play{color:#eeb983}
+@media(max-width:780px){
+ .options{justify-content:center;flex-wrap:wrap}
+ .options button{padding:6px 10px;font-size:12px}
+ #info{width:100%;text-align:center}
+ #read{display:none}
+ nav{justify-content:center}
+ nav button{padding:6px 8px;font-size:12px}
+ #roll{flex:1}
+ .row{flex-basis:100%;height:0}
+}
+#columns{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:repeat(3,1fr)}
+#columns[hidden]{display:none}
+#columns div{padding:14px;color:#bdc9d6;font-size:12px;line-height:1.5}
+#columns div+div{border-left:1px solid #303a45}
+#columns b{margin-right:6px}
+@media(max-aspect-ratio:6/5){
+ #columns{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+ #columns div{padding:6px 10px;font-size:11px}
+ #columns div+div{border-left:0;border-top:1px solid #303a45}
+ #columns b{display:block}
+}
+@media(max-width:490px){.options button{padding:5px 6px;font-size:11px}}
+</style>
+<header><strong>SECOND MAN</strong><b>03</b><span>태양전지판 · B안 확정</span></header>
+<div class="options">
+<button data-layout="all">나란히</button><button data-layout="">원본</button><button data-layout="A">A · 2단</button><button data-layout="B">B · 3단</button><button data-layout="C">C · 4날개</button>
+<span id="info"></span>
+</div>
+<main><canvas aria-label="기체를 드래그해 회전하고 휠로 확대합니다"></canvas>
+<div id="columns" hidden>
+<div><b>A · 2단</b>18.48 m</div><div><b>B · 3단</b>23.84 m</div><div><b>C · 4날개</b>17.68 m</div>
+</div></main>
+<nav>
+<button>후방 사선</button><button>측면</button><button>선미</button><button>수평창</button>
+<button aria-label="축소">−</button><button aria-label="확대">+</button>
+<div class="row"></div>
+<button id="play">회전 재생</button><button id="align">반사 순간</button>
+<input id="roll" type="range" min="-180" max="180" step=".1" value="0" aria-label="기체 회전각">
+<output id="angle"></output><span id="read">드래그 회전 · 휠 확대</span>
+</nav>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {createShip, createSolarArrays, flightSolar, shipSpec, solarSpan} from './ship.js';
+
+const canvas = document.querySelector('canvas');
+const buttons = [...document.querySelectorAll('nav button')];
+const renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.toneMapping=T.ACESFilmicToneMapping;
+renderer.toneMappingExposure=.86;
+const camera = new T.PerspectiveCamera(30,1,.25,120);
+const scene = new T.Scene();
+let layout=flightSolar.panels;
+const ship = createShip();
+const sets={A:createSolarArrays('A'),B:ship.getObjectByName('solar'),C:createSolarArrays('C')};
+ship.add(sets.A,sets.C);
+const sun = new T.DirectionalLight(0xfff9ed,3.45);
+sun.position.set(-.59,.85,.37).setLength(36);
+sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:12,far:60});
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.normalBias=.013;
+sun.shadow.bias=-.00009;
+const fill = new T.HemisphereLight(0xd8e9ff,0x7994b3,.36);
+const bounce = new T.DirectionalLight(0x9bc7ff,.34);
+bounce.position.set(-.31,-.54,.86);
+scene.add(ship,sun,fill,bounce);
+
+// Same object-space light and framing across the four review angles.
+const presets=[[22,16,-8],[0,0,0],[90,0,0],[4,90,shipSpec.window.angle*180/Math.PI]];
+const bounds=[[-16,2.87],[-13.5,3.19],[-12.7,3.42],[9.9,3.28],[11.7,3.21],[15.8,1.07]];
+let mode=0, angles, magnification, pending=false;
+function render() {
+  pending=false;
+  const {clientWidth:w,clientHeight:h}=canvas;
+  const split=layout==='all', row=matchMedia('(max-aspect-ratio:6/5)').matches;
+  const cols=split&&!row ? 3:1, rows=split&&row ? 3:1;
+  const layouts=split?['A','B','C']:[layout];
+  renderer.setScissorTest(split);
+  for(const [i,key] of layouts.entries()){
+    for(const [id,pair] of Object.entries(sets))pair.visible=id===key;
+    const viewport=[(i%cols)*w/cols,(rows-1-Math.floor(i/cols))*h/rows,w/cols,h/rows];
+    renderer.setViewport(...viewport);
+    if(split)renderer.setScissor(...viewport);
+    camera.aspect=viewport[2]/viewport[3];
+    draw();
+  }
+  renderer.setScissorTest(false);
+}
+function draw() {
+  const [t,p,r]=angles.map(T.MathUtils.degToRad);
+  const {sin,cos}=Math;
+  const x=new T.Vector3(cos(t)*cos(p),cos(t)*sin(p),-sin(t));
+  const y=new T.Vector3(-sin(p),cos(p),0).applyAxisAngle(x,r);
+  const z=new T.Vector3().crossVectors(x,y);
+  const basis=new T.Matrix4().makeBasis(x,y,z);
+  const d=mode===3?20:mode===2?64:54;
+  const rect=new T.Box2();
+  const limits=mode===3?[[7.3,3.2],[14,2.2]]:bounds;
+  for(const [l,radius] of limits)for(let j=0;j<72;j++){
+    const a=j*Math.PI/36;
+    const v=new T.Vector3(l,radius*sin(a),radius*cos(a)).applyMatrix4(basis);
+    rect.expandByPoint(new T.Vector2(v.x/(d-v.z),v.y/(d-v.z)));
+  }
+  // Fixed framing for the largest layout through a full roll, including no-array A/B.
+  if(mode!==3)for(const l of [-8.6,3.2])for(let j=0;j<72;j++){
+    const a=j*Math.PI/36;
+    const v=new T.Vector3(l,12.18*sin(a),12.18*cos(a)).applyMatrix4(basis);
+    rect.expandByPoint(new T.Vector2(v.x/(d-v.z),v.y/(d-v.z)));
+  }
+  const size=rect.getSize(new T.Vector2()),center=rect.getCenter(new T.Vector2());
+  const aspect=camera.aspect;
+  const scale=magnification*Math.min(1.88*aspect/size.x,1.73/size.y);
+  camera.quaternion.setFromRotationMatrix(basis.transpose());
+  camera.position.set(0,0,d).applyQuaternion(camera.quaternion);
+  camera.fov=T.MathUtils.radToDeg(2*Math.atan(1/scale));
+  camera.updateProjectionMatrix();
+  camera.projectionMatrix.elements[8]=center.x*scale/aspect;
+  camera.projectionMatrix.elements[9]=center.y*scale;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  renderer.render(scene,camera);
+}
+function update(){if(!pending){pending=true;requestAnimationFrame(render)}}
+function pose(i){
+  stop();
+  mode=i;
+  setRoll(i===0 ? -15 : 0);
+  angles=presets[i].slice();
+  magnification=1;
+  buttons.slice(0,4).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  update();
+}
+function zoom(k){magnification=T.MathUtils.clamp(magnification*k,.6,4);update()}
+buttons.slice(0,4).forEach((b,i)=>b.onclick=()=>pose(i));
+buttons[4].onclick=()=>zoom(1/1.25);
+buttons[5].onclick=()=>zoom(1.25);
+let drag;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...angles]};
+canvas.onpointermove=e=>{
+  if(!drag||!canvas.hasPointerCapture(e.pointerId))return;
+  const [x,y,t,p,r]=drag;
+  angles=[t+(x-e.clientX)*.36,p,r+(e.clientY-y)*.38];
+  update();
+};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.ondblclick=()=>pose(mode);
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0013))};
+function resize(){
+  const {clientWidth:w,clientHeight:h}=canvas;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  update();
+}
+new ResizeObserver(resize).observe(canvas.parentElement);
+const options = [...document.querySelectorAll('[data-layout]')];
+const info=document.getElementById('info'),play=document.getElementById('play');
+const roll=document.getElementById('roll'),angle=document.getElementById('angle');
+let playing=false, lastTime=0, frame=0;
+function select(id) {
+  document.getElementById('columns').hidden=id!=='all';
+  layout=id;
+  options.forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===id));
+  info.textContent=id==='all' ? '같은 구도 · 같은 조명 · 동시 회전' : id ? ({A:'짧고 넓은 두 날개',B:'긴 세 단 날개',C:'앞뒤로 분리한 네 날개'})[id]+' · 전체 폭 '+solarSpan(id).toFixed(2)+' m' : '03 원본 · 패널 없음';
+  update();
+}
+function setRoll(degrees){
+  roll.value=degrees;
+  ship.rotation.x=T.MathUtils.degToRad(degrees);
+  angle.textContent=Number(degrees).toFixed(1)+'°';
+  update();
+}
+function stop(){
+  cancelAnimationFrame(frame);
+  playing=false;
+  play.textContent='회전 재생';
+}
+function tick(now){
+  if(!playing)return;
+  const delta=Math.min(.12,(now-lastTime)/1000);
+  lastTime=now;
+  const next=ship.rotation.x*180/Math.PI-delta*9.05;
+  setRoll(next < -180?next+360:next);
+  frame=requestAnimationFrame(tick);
+}
+function start(){
+  if(playing)return stop();
+  playing=true;
+  play.textContent='일시 정지';
+  lastTime=performance.now();
+  frame=requestAnimationFrame(tick);
+}
+// Orient each surface normal toward the light/view bisector in the review pose.
+// The camera, actual light, pitch and exposure stay fixed during the pass.
+const [yaw,,bank]=presets[0].map(T.MathUtils.degToRad);
+const eye=new T.Vector3(-Math.sin(yaw),Math.cos(yaw)*Math.sin(bank),Math.cos(yaw)*Math.cos(bank));
+const half=sun.position.clone().normalize().add(eye).normalize();
+const glint=T.MathUtils.radToDeg(Math.atan2(-half.y,half.z));
+for(const b of options)b.onclick=()=>{stop();select(b.dataset.layout)};
+play.onclick=start;
+roll.oninput=()=>{stop();setRoll(+roll.value)};
+document.getElementById('align').onclick=()=>{
+  if(!layout)select('B');
+  pose(0);
+  setRoll(glint);
+};
+select(layout);
+resize();
+pose(0);
+setRoll(glint+14);
+</script>
+</html>
